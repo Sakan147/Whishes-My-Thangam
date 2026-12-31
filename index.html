@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 | Dec 19, 2026 Memory</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #140511;
+      color: #fff5f8;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    canvas#sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Intro Screen */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: radial-gradient(circle at center, #5c0b28 0%, #140511 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-date {
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fde047;
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fda4af, #fde047, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .intro-sub {
+      color: #fbcfe8;
+      max-width: 440px;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+
+    .open-btn {
+      padding: 15px 34px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #240410;
+      background: linear-gradient(135deg, #fda4af, #fb7185, #fde047);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(251, 113, 133, 0.55);
+      transition: transform 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Main Container */
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+
+    .hero {
+      background: rgba(42, 10, 28, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.14);
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      background: linear-gradient(90deg, #ffe4e6, #fda4af, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #fce7f3;
+      line-height: 1.7;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .music-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      color: #fda4af;
+    }
+
+    .music-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #fb7185;
+      color: #140511;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Gallery Section */
+    .section-title {
+      font-size: 1.35rem;
+      color: #fde047;
+      margin: 26px 0 14px;
+      text-align: center;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .photo-card {
+      background: rgba(42, 10, 28, 0.82);
+      border: 1px solid rgba(253, 164, 175, 0.3);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #fbcfe8;
+      text-align: center;
+    }
+
+    /* Questions Form */
+    .quiz-box {
+      margin-top: 28px;
+      background: rgba(42, 10, 28, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(253, 164, 175, 0.38);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .q-item {
+      margin-bottom: 16px;
+    }
+
+    .q-item label {
+      display: block;
+      font-size: 0.96rem;
+      color: #ffe4e6;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .q-item input,
+    .q-item textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(253, 164, 175, 0.32);
+      background: rgba(20, 5, 17, 0.75);
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .q-item input:focus,
+    .q-item textarea:focus {
+      border-color: #fde047;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #240410;
+      background: linear-gradient(135deg, #fde047, #fb7185);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.94rem;
+      color: #86efac;
+      min-height: 22px;
+    }
+
+    .footer {
+      margin-top: 26px;
+      text-align: center;
+      color: #fbcfe8;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .footer a {
+      color: #fde047;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .photo-card img {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="sky"></canvas>
+
+  <!-- Step 1: Click to Open -->
+  <div id="intro">
+    <div class="intro-date">December 19, 2026 • Welcome 2027</div>
+    <div class="intro-title">For My Thangamee 💖</div>
+    <p class="intro-sub">
+      Our memories, our favorite moments, 5 special questions, and a New Year wish with a Tamil love tune.
+    </p>
+    <button class="open-btn" onclick="openSurprise()">🌹 Tap to Open &amp; Play Song</button>
+  </div>
+
+  <div class="wrap">
+    <!-- Hero Wish -->
+    <section class="hero">
+      <div class="pill">✨ December 19, 2026 Unforgettable Memory • Happy New Year 2027 ✨</div>
+      <h1>Happy New Year 2027, My Love!</h1>
+      <p>
+        <strong>December 19, 2026</strong> will always stay in my heart as one of my most memorable days.
+        Entering 2027 with you is my greatest blessing—may every day ahead bring us peace, smiles,
+        and endless love.
+      </p>
+      <div class="music-bar">
+        <button class="music-btn" id="music-btn" onclick="toggleMusic()">❚❚</button>
+        <span id="music-label">Playing: Tamil Love Melody 🎵</span>
+      </div>
+    </section>
+
+    <!-- All 4 Photos -->
+    <h2 class="section-title">📸 Our Memories &amp; Your Lovely Shots</h2>
+    <div class="gallery">
+      <div class="photo-card">
+        <img src="couple1.jpg" alt="Us Together" />
+        <div class="caption">Side by side — Dec 19, 2026 memory 💕</div>
+      </div>
+      <div class="photo-card">
+        <img src="couple2.jpg" alt="Special Proposal Moment" />
+        <div class="caption">My favorite promise to you 💍</div>
+      </div>
+      <div class="photo-card">
+        <img src="her1.jpg" alt="My Cutie" />
+        <div class="caption">Sweetest smile in my world 🌸</div>
+      </div>
+      <div class="photo-card">
+        <img src="her2.jpg" alt="Cool Vibe" />
+        <div class="caption">Effortlessly gorgeous 😎</div>
+      </div>
+    </div>
+
+    <!-- 5 Questions -> Direct Email to Sakan -->
+    <section class="quiz-box">
+      <h2 class="section-title" style="margin-top: 0;">💌 5 Questions For You (Answers Come Straight to My Email)</h2>
+      <form id="love-form" action="https://formsubmit.co/ajax/sakaansakaan864@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Year 2027 Answers From My Love 💖" />
+        <input type="hidden" name="_template" value="table" />
+
+        <div class="q-item">
+          <label for="q1">1. First meet epdi irundhuchu? (How was our first meet?)</label>
+          <input id="q1" name="1_First_Meet" type="text" required placeholder="Type your answer..." />
+        </div>
+
+        <div class="q-item">
+          <label for="q2">2. Enna evalo unakku pidikkum? (How much do you love/like me?)</label>
+          <input id="q2" name="2_How_Much_You_Like_Me" type="text" required placeholder="Type your answer..." />
+        </div>
+
+        <div class="q-item">
+          <label for="q3">3. Un favorite colour enna? (Your favourite colour?)</label>
+          <input id="q3" name="3_Favourite_Colour" type="text" required placeholder="Type your answer..." />
+        </div>
+
+        <div class="q-item">
+          <label for="q4">4. Enkooda irukkum pothu happy-aa irukkiya? (Are you happy with me?)</label>
+          <input id="q4" name="4_Happy_With_Me" type="text" required placeholder="Yes / share your feelings..." />
+        </div>
+
+        <div class="q-item">
+          <label for="q5">5. Enkitta sollanumnu irukkura oru vaarthai (One word/line for me)</label>
+          <textarea id="q5" name="5_One_Word_For_Me" rows="3" required placeholder="Write one word or sweet line..."></textarea>
+        </div>
+
+        <button class="submit-btn" type="submit">💖 Send My Answers to Sakan's Email</button>
+        <div class="status-msg" id="form-status"></div>
+      </form>
+    </section>
+
+    <div class="footer">
+      <div>With all my love, <strong>Sakan Rubendran</strong></div>
+      <div>
+        <a href="mailto:sakaansakaan864@gmail.com">sakaansakaan864@gmail.com</a> •
+        <a href="tel:0761952288">0761952288</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload your own Tamil love song as tamil-love-song.mp3 in GitHub and uncomment below -->
+  <!-- <audio id="tamil-audio" src="tamil-love-song.mp3" loop></audio> -->
+
+  <script>
+    // FormSubmit AJAX (sends answers to sakaansakaan864@gmail.com)
+    const form = document.getElementById('love-form');
+    const statusEl = document.getElementById('form-status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.style.color = '#fde047';
+      statusEl.textContent = 'Sending your answers...';
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/sakaansakaan864@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          statusEl.style.color = '#86efac';
+          statusEl.textContent = 'Sent! Unga answers Sakan-oda email-ku vandhiduchu 💖';
+          form.reset();
+        } else {
+          throw new Error('Failed');
+        }
+      } catch (err) {
+        statusEl.style.color = '#fda4af';
+        statusEl.textContent = 'First time FormSubmit-ku activation email verify pannanum (check inbox) or try again.';
+      }
+    });
+
+    // Built-in Romantic Tamil-style Melody (fallback if MP3 not uploaded)
+    let audioCtx, isPlaying = false, timer;
+    const notes = [
+      [392.00, 0.75], [493.88, 0.75], [587.33, 1.0], [523.25, 0.8],
+      [493.88, 0.75], [440.00, 0.75], [392.00, 1.15], [440.00, 0.7],
+      [493.88, 0.75], [587.33, 0.85], [659.25, 1.2], [587.33, 1.1]
+    ];
+
+    function playLoop() {
+      if (!isPlaying) return;
+      let t = audioCtx.currentTime;
+      let total = 0;
+      notes.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.15, t + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+        t += dur * 0.9;
+        total += dur * 900;
+      });
+      timer = setTimeout(playLoop, total + 400);
+    }
+
+    function startMusic() {
+      const mp3 = document.getElementById('tamil-audio');
+      if (mp3) {
+        mp3.play();
+        isPlaying = true;
+        return;
+      }
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      isPlaying = true;
+      playLoop();
+    }
+
+    function toggleMusic() {
+      const mp3 = document.getElementById('tamil-audio');
+      const btn = document.getElementById('music-btn');
+      const label = document.getElementById('music-label');
+      if (isPlaying) {
+        isPlaying = false;
+        clearTimeout(timer);
+        if (mp3) mp3.pause();
+        btn.textContent = '▶';
+        label.textContent = 'Music Paused';
+      } else {
+        if (mp3) { mp3.play(); isPlaying = true; }
+        else {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          isPlaying = true;
+          playLoop();
+        }
+        btn.textContent = '❚❚';
+        label.textContent = 'Playing: Tamil Love Melody 🎵';
+      }
+    }
+
+    function openSurprise() {
+      document.getElementById('intro').classList.add('hidden');
+      startMusic();
+    }
+
+    // Hearts & Fireworks Canvas
+    const canvas = document.getElementById('sky');
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    resize();
+    addEventListener('resize', resize);
+
+    const hearts = [];
+    const sparks = [];
+    const cols = ['#fb7185', '#fda4af', '#fde047', '#f472b6'];
+
+    function drawHeart(x, y, s, a) {
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = '#fb7185';
+      ctx.beginPath();
+      ctx.moveTo(x, y + s / 4);
+      ctx.bezierCurveTo(x, y, x - s / 2, y, x - s / 2, y + s / 4);
+      ctx.bezierCurveTo(x - s / 2, y + s * 0.65, x, y + s * 0.9, x, y + s * 1.1);
+      ctx.bezierCurveTo(x, y + s * 0.9, x + s / 2, y + s * 0.65, x + s / 2, y + s / 4);
+      ctx.bezierCurveTo(x + s / 2, y, x, y, x, y + s / 4);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function burst(x, y) {
+      const c = cols[Math.floor(Math.random() * cols.length)];
+      for (let i = 0; i < 30; i++) {
+        const ang = (Math.PI * 2 * i) / 30;
+        const sp = Math.random() * 3 + 1;
+        sparks.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, a: 1, c });
+      }
+    }
+    setInterval(() => burst(Math.random() * canvas.width, Math.random() * canvas.height * 0.6), 1400);
+
+    function loop() {
+      ctx.fillStyle = 'rgba(20, 5, 17, 0.22)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (Math.random() < 0.12) {
+        hearts.push({
+          x: Math.random() * canvas.width,
+          y: canvas.height + 20,
+          s: Math.random() * 11 + 9,
+          v: Math.random() * 1.1 + 0.6,
+          d: (Math.random() - 0.5) * 0.7,
+          a: Math.random() * 0.5 + 0.3
+        });
+      }
+
+      for (let i = hearts.length - 1; i >= 0; i--) {
+        const h = hearts[i];
+        h.y -= h.v; h.x += h.d;
+        drawHeart(h.x, h.y, h.s, h.a);
+        if (h.y < -30) hearts.splice(i, 1);
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.a -= 0.016;
+        if (p.a <= 0) sparks.splice(i, 1);
+        else {
+          ctx.globalAlpha = p.a;
+          ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
